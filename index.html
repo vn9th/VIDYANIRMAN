@@ -3,9 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F0103">
     <title>Vidya Nirman | विद्या निर्माण - Class 9th Interactive Portal</title>
-    <!-- Critical paint: prevent a white flash while external CSS loads -->
-    <style>html,body{background:#0F0103;color:#FFF9E6;min-height:100%;}body{margin:0}</style>
+    <!-- Paint the correct dark surface before any external resource is requested -->
+    <style>
+        html, body {
+            background-color: #0F0103 !important;
+            color: #FFF9E6;
+            min-height: 100%;
+            margin: 0;
+            color-scheme: dark;
+        }
+        body { background-color: #0F0103 !important; }
+        #emberCanvas { background: transparent; }
+        /* Keep the decorative rings still: avoid the circular spin/reveal feel. */
+        .spin-slow, .spin-slow-reverse { animation: none !important; }
+        @media (max-width: 767px) {
+            #emberCanvas { display: none !important; }
+            .animate-float, .animate-flame { animation: none !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
     <link rel="icon" type="image/png" href="Gemini_Generated_Image_qyu3euqyu3euqyu3.png">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
