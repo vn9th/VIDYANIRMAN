@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vidya Nirman | विद्या निर्माण - Class 9th Interactive Portal</title>
-    <link rel="icon" type="image/png" href="Gemini_Generated_Image_qyu3euqyu3euqyu3.png">
+    <link rel="icon" type="image/svg+xml" href="vidyanirman-mark.svg">
     <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com" defer></script>
     
     <!-- FontAwesome Icons CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -187,7 +187,7 @@
             <a href="#home" class="flex items-center gap-3.5 group">
                 <div class="relative flex items-center justify-center">
                     <div class="w-12 h-12 rounded-full border-2 border-amber-400/80 flex items-center justify-center bg-[#220308] shadow-lg shadow-amber-500/20 group-hover:border-amber-300 transition-colors overflow-hidden">
-                        <img src="Gemini_Generated_Image_qyu3euqyu3euqyu3.png" alt="Vidya Nirman Logo" class="w-full h-full object-cover">
+                        <img src="vidyanirman-mark.svg" alt="Vidya Nirman Logo" class="w-full h-full object-cover">
                     </div>
                     <svg class="absolute inset-0 w-12 h-12 text-amber-400/40 spin-slow pointer-events-none" viewBox="0 0 100 100">
                         <circle cx="50" cy="50" r="48" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/>
@@ -700,7 +700,7 @@
                     <div class="flex flex-col sm:flex-row items-center gap-6 mb-6">
                         <div class="relative">
                             <div class="w-28 h-28 rounded-full border-2 border-amber-400 p-1 bg-[#0F0103] shadow-xl shadow-amber-500/20 overflow-hidden">
-                                <img src="anmol image.png" alt="Anmol Tiwari" class="w-full h-full object-cover rounded-full">
+                                <img src="anmol image.png" alt="Anmol Tiwari" loading="lazy" decoding="async" width="112" height="112" class="w-full h-full object-cover rounded-full">
                             </div>
                             <div class="absolute -bottom-1 -right-1 bg-amber-500 text-slate-950 p-2 rounded-full text-xs font-black shadow">
                                 <i class="fa-solid fa-crown"></i>
@@ -733,7 +733,7 @@
                     <div class="flex flex-col sm:flex-row items-center gap-6 mb-6">
                         <div class="relative">
                             <div class="w-28 h-28 rounded-full border-2 border-amber-400 p-1 bg-[#0F0103] shadow-xl shadow-amber-500/20 overflow-hidden">
-                                <img src="amrit image.jpg" alt="Amrit Singh" class="w-full h-full object-cover rounded-full">
+                                <img src="amrit image.jpg" alt="Amrit Singh" loading="lazy" decoding="async" width="112" height="112" class="w-full h-full object-cover rounded-full">
                             </div>
                             <div class="absolute -bottom-1 -right-1 bg-amber-500 text-slate-950 p-2 rounded-full text-xs font-black shadow">
                                 <i class="fa-solid fa-star"></i>
@@ -861,56 +861,77 @@
     </div>
 
     <script>
-        /* Floating Particle Canvas */
-        const canvas = document.getElementById('emberCanvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
+        /* Lightweight ember animation: reduced work on phones and background tabs */
+        (() => {
+            const canvas = document.getElementById('emberCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d', { alpha: true });
+            if (!ctx) return;
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const isSmallScreen = window.matchMedia('(max-width: 700px)').matches;
+            const particleCount = reducedMotion ? 0 : (isSmallScreen ? 12 : 24);
+            const particles = [];
+            let frameId = 0;
+            let lastPaint = 0;
 
-        class Particle {
-            constructor() {
-                this.reset();
+            function resizeCanvas() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+                canvas.width = Math.round(window.innerWidth * dpr);
+                canvas.height = Math.round(window.innerHeight * dpr);
+                canvas.style.width = window.innerWidth + 'px';
+                canvas.style.height = window.innerHeight + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
-            reset() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height + canvas.height;
-                this.size = Math.random() * 2.5 + 0.5;
-                this.speedY = Math.random() * 0.8 + 0.2;
-                this.speedX = (Math.random() - 0.5) * 0.3;
-                this.opacity = Math.random() * 0.8 + 0.2;
-            }
-            update() {
-                this.y -= this.speedY;
-                this.x += this.speedX;
-                if (this.y < -10) this.reset();
-            }
-            draw() {
-                ctx.fillStyle = `rgba(255, 215, 0, ${this.opacity})`;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
+            window.addEventListener('resize', resizeCanvas, { passive: true });
+            resizeCanvas();
 
-        for (let i = 0; i < 75; i++) {
-            particles.push(new Particle());
-        }
+            class Particle {
+                constructor() { this.reset(true); }
+                reset(initial = false) {
+                    this.x = Math.random() * window.innerWidth;
+                    this.y = initial ? Math.random() * window.innerHeight : window.innerHeight + 8;
+                    this.size = Math.random() * 1.5 + 0.4;
+                    this.speedY = Math.random() * 0.35 + 0.12;
+                    this.speedX = (Math.random() - 0.5) * 0.14;
+                    this.opacity = Math.random() * 0.35 + 0.1;
+                }
+                update() {
+                    this.y -= this.speedY;
+                    this.x += this.speedX;
+                    if (this.y < -8) this.reset();
+                }
+                draw() {
+                    ctx.fillStyle = `rgba(255, 215, 0, ${this.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
 
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                p.update();
-                p.draw();
+            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+
+            function animateParticles(timestamp) {
+                frameId = requestAnimationFrame(animateParticles);
+                if (document.hidden || timestamp - lastPaint < 50) return;
+                lastPaint = timestamp;
+                ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+                for (const particle of particles) {
+                    particle.update();
+                    particle.draw();
+                }
+            }
+
+            if (particleCount) frameId = requestAnimationFrame(animateParticles);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    cancelAnimationFrame(frameId);
+                } else if (particleCount) {
+                    lastPaint = 0;
+                    frameId = requestAnimationFrame(animateParticles);
+                }
             });
-            requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
+        })();
 
         /* Mobile Drawer Toggle */
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
