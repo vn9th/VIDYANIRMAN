@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vidya Nirman | विद्या निर्माण - Class 9th Interactive Portal</title>
+    <!-- Critical paint: prevent a white flash while external CSS loads -->
+    <style>html,body{background:#0F0103;color:#FFF9E6;min-height:100%;}body{margin:0}</style>
     <link rel="icon" type="image/png" href="Gemini_Generated_Image_qyu3euqyu3euqyu3.png">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -898,19 +900,38 @@
             }
         }
 
-        for (let i = 0; i < 75; i++) {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const particleCount = reducedMotion ? 0 : (window.innerWidth < 768 ? 14 : 24);
+        for (let i = 0; i < particleCount; i++) {
             particles.push(new Particle());
         }
 
-        function animateParticles() {
+        let lastParticleFrame = 0;
+        let particleFrameRequested = false;
+        function animateParticles(timestamp = 0) {
+            particleFrameRequested = false;
+            if (document.hidden || reducedMotion || !particles.length) return;
+            if (timestamp - lastParticleFrame < 33) {
+                particleFrameRequested = true;
+                requestAnimationFrame(animateParticles);
+                return;
+            }
+            lastParticleFrame = timestamp;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             particles.forEach(p => {
                 p.update();
                 p.draw();
             });
+            particleFrameRequested = true;
             requestAnimationFrame(animateParticles);
         }
-        animateParticles();
+        if (particles.length) requestAnimationFrame(animateParticles);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && particles.length && !particleFrameRequested) {
+                particleFrameRequested = true;
+                requestAnimationFrame(animateParticles);
+            }
+        });
 
         /* Mobile Drawer Toggle */
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
