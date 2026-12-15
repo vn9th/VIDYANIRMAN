@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://vidyanirman.online/</loc>
+    <image:image>
+      <image:loc>https://vidyanirman.online/anmol%20image.png</image:loc>
+      <image:caption>Anmol Tiwari - Vidya Nirman founder profile</image:caption>
+      <image:title>Anmol Tiwari</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vidyanirman.online/amrit%20image.jpg</image:loc>
+      <image:caption>Amrit Singh - Vidya Nirman co-founder profile</image:caption>
+      <image:title>Amrit Singh</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vidyanirman.online/Gemini_Generated_Image_qyu3euqyu3euqyu3.png</image:loc>
+      <image:caption>Vidya Nirman education portal logo</image:caption>
+      <image:title>Vidya Nirman</image:title>
+    </image:image>
+  </url>
+</urlset>
